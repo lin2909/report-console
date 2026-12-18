@@ -1,0 +1,6 @@
+{
+  "_说明": "每日简报的日程提醒。events 为一次性事项（date=YYYY-MM-DD，time=HH:MM 可空）；daily 为每天重复；weekly 为每周重复（weekday：0=周一 ... 6=周日）。这里没有预置任何内容。",
+  "events": [],
+  "daily": [],
+  "weekly": []
+}

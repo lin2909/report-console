@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f4c81">
+  <title>Report Console</title>
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="login" class="login hidden">
+    <div class="login-card">
+      <div class="brand-mark">RC</div>
+      <h1>Report Console</h1>
+      <p class="muted">个人情报台 · 输入 PIN 登录</p>
+      <input id="login-pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN">
+      <button id="login-btn" class="btn primary wide">登录</button>
+      <p id="login-err" class="error"></p>
+      <p id="login-version" class="muted small"></p>
+    </div>
+  </div>
+
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark small">RC</div>
+        <div>
+          <div class="title">Report Console</div>
+          <div class="subtitle" id="subtitle">个人情报台</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="online-dot" class="dot ok"></span>
+        <span id="online-text" class="small muted">在线</span>
+        <button id="logout-btn" class="btn ghost small">退出</button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button data-tab="dashboard" class="tab active">总览</button>
+      <button data-tab="schedule" class="tab">日程</button>
+      <button data-tab="content" class="tab">日报内容</button>
+      <button data-tab="recipients" class="tab">收件人</button>
+      <button data-tab="watch" class="tab">自选与提醒</button>
+      <button data-tab="sources" class="tab">数据源</button>
+      <button data-tab="ai" class="tab">AI 与安全</button>
+      <button data-tab="logs" class="tab">日志</button>
+    </nav>
+
+    <main class="main">
+      <section id="tab-dashboard" class="tab-pane">
+        <div class="card-grid" id="dashboard-cards"></div>
+        <div class="card">
+          <div class="card-head">
+            <h2>立即运行</h2>
+            <button class="btn ghost small" onclick="refreshDashboard()">刷新</button>
+          </div>
+          <div class="actions">
+            <button class="btn" onclick="runJob('archive')">立即归档</button>
+            <button class="btn" onclick="runJob('digest_am')">立即发日报（含简报）</button>
+            <button class="btn" onclick="runJob('digest_noon')">立即发午间日报</button>
+            <button class="btn" onclick="runJob('signal')">立即跑信号</button>
+            <button class="btn" onclick="runJob('weekly')">立即发周报</button>
+            <button class="btn" onclick="runJob('netprobe')">立即跑网络探针</button>
+            <button class="btn" onclick="runJob('watch')">立即检查自选</button>
+            <button class="btn" onclick="testMail()">发送测试邮件</button>
+          </div>
+          <p class="muted small">手动运行会占用调度锁，定时任务会自动避让；跑完后可在“日志”查看输出。</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>最近手动运行</h2></div>
+          <div id="runs-list" class="list"></div>
+        </div>
+      </section>
+
+      <section id="tab-schedule" class="tab-pane hidden">
+        <form id="schedule-form" class="card" onsubmit="saveSchedule(event)">
+          <div class="card-head"><h2>定时任务</h2></div>
+          <p class="muted">时间均为 Asia/Shanghai。修改保存后，调度器下一次 tick 就会采用新设置。</p>
+          <div id="schedule-fields"></div>
+          <div class="actions">
+            <button type="submit" class="btn primary">保存日程</button>
+          </div>
+        </form>
+        <form id="report-form" class="card" onsubmit="saveReport(event)">
+          <div class="card-head"><h2>日报/周报生成参数</h2></div>
+          <div class="field-grid">
+            <label>每板块最多条数<input id="r-per-section" type="number" min="1" max="50"></label>
+            <label>日报新闻窗口（小时）<input id="r-window-hours" type="number" min="1" max="72" step="0.5"></label>
+            <label>日报最低置信度<input id="r-min-conf" type="number" min="0" max="1" step="0.05"></label>
+            <label>周报统计天数<input id="r-weekly-days" type="number" min="1" max="31"></label>
+            <label>周报最低置信度<input id="r-weekly-conf" type="number" min="0" max="1" step="0.05"></label>
+            <label>日报标题<input id="r-title" type="text"></label>
+          </div>
+          <div class="check-row"><label><input id="r-digest-mail" type="checkbox"> 日报发送邮件</label><label><input id="r-weekly-mail" type="checkbox"> 周报发送邮件</label></div>
+          <div class="actions"><button type="submit" class="btn primary">保存报告参数</button></div>
+        </form>
+      </section>
+
+      <section id="tab-content" class="tab-pane hidden">
+        <form id="brief-form" class="card" onsubmit="saveBrief(event)">
+          <div class="card-head"><h2>每日简报</h2></div>
+          <p class="muted">勾选要放进 8:00 日报邮件顶部的模块。</p>
+          <div class="check-grid" id="brief-modules">
+            <label><input type="checkbox" data-module="weather"> 天气</label>
+            <label><input type="checkbox" data-module="calendar"> 日程提醒</label>
+            <label><input type="checkbox" data-module="watchlist"> 自选行情</label>
+            <label><input type="checkbox" data-module="fx"> 汇率</label>
+            <label><input type="checkbox" data-module="commodities"> 商品</label>
+            <label><input type="checkbox" data-module="rates"> 利率</label>
+            <label><input type="checkbox" data-module="netprobe"> 网络摘要</label>
+          </div>
+          <h3>天气位置</h3>
+          <div class="field-grid">
+            <label>城市<input id="b-city" type="text"></label>
+            <label>纬度<input id="b-lat" type="number" step="0.0001" min="-90" max="90"></label>
+            <label>经度<input id="b-lon" type="number" step="0.0001" min="-180" max="180"></label>
+            <label>ICS 订阅地址（可选）<input id="b-cal-url" type="text" placeholder="https://.../calendar.ics"></label>
+          </div>
+          <div class="actions"><button type="submit" class="btn primary">保存日报内容</button></div>
+          <p class="muted small">日程内容在“自选与提醒”的 reminders 中编辑；自选清单也在同一页。</p>
+        </form>
+      </section>
+
+      <section id="tab-recipients" class="tab-pane hidden">
+        <form id="mail-form" class="card" onsubmit="saveMail(event)">
+          <div class="card-head"><h2>邮件与收件人</h2></div>
+          <div class="field-grid">
+            <label>SMTP 服务器<input id="m-smtp" type="text" placeholder="smtp.qq.com"></label>
+            <label>端口<input id="m-port" type="number" min="1" max="65535"></label>
+            <label>发件邮箱<input id="m-user" type="email"></label>
+            <label>发件显示名<input id="m-from-name" type="text"></label>
+            <label>SMTP 授权码（留空保持不变）<input id="m-code" type="password" autocomplete="new-password"></label>
+          </div>
+          <label>收件人（一行一个或逗号分隔）<textarea id="m-to" rows="2"></textarea></label>
+          <label>抄送（可选）<textarea id="m-cc" rows="2"></textarea></label>
+          <label>密送（可选）<textarea id="m-bcc" rows="2"></textarea></label>
+          <p id="m-secret-hint" class="muted small"></p>
+          <div class="actions">
+            <button type="submit" class="btn primary">保存收件人</button>
+            <button type="button" class="btn" onclick="testMail()">发送测试邮件</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="tab-watch" class="tab-pane hidden">
+        <div class="card">
+          <div class="card-head"><h2>自选与阈值</h2></div>
+          <p class="muted">v0.1.0 先提供带校验的 JSON 编辑器；字段：stocks/fx/commodities 每项 symbol、name、alert_pct（商品可加 unit），rates 每项 key、name、alert_bp。</p>
+          <label>watchlist.json<textarea id="watch-json" rows="18" spellcheck="false"></textarea></label>
+          <div class="actions">
+            <button type="button" class="btn primary" onclick="saveWatch()">保存自选</button>
+            <button type="button" class="btn" onclick="formatJson('watch-json')">格式化</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>日历与提醒</h2></div>
+          <p class="muted">events 为一次性事项（date/time/title/note），daily 每天，weekly 每周（weekday 0=周一…6=周日）。</p>
+          <label>reminders.json<textarea id="rem-json" rows="14" spellcheck="false"></textarea></label>
+          <div class="actions">
+            <button type="button" class="btn primary" onclick="saveReminders()">保存日程</button>
+            <button type="button" class="btn" onclick="formatJson('rem-json')">格式化</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-sources" class="tab-pane hidden">
+        <div class="card">
+          <div class="card-head"><h2>新闻源与影响规则</h2></div>
+          <p class="muted">sources 每项可加 enabled: false 关闭；可改 limit、section、URL、hrefPattern 等。保存后下一次抓取生效。</p>
+          <label>market-digest/config.json<textarea id="src-json" rows="22" spellcheck="false"></textarea></label>
+          <div class="actions">
+            <button type="button" class="btn primary" onclick="saveSources()">保存数据源配置</button>
+            <button type="button" class="btn" onclick="formatJson('src-json')">格式化</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-ai" class="tab-pane hidden">
+        <form id="llm-form" class="card" onsubmit="saveLLM(event)">
+          <div class="card-head"><h2>AI 模型</h2></div>
+          <div class="field-grid">
+            <label>Base URL<input id="l-base" type="text"></label>
+            <label>模型名<input id="l-model" type="text"></label>
+            <label>API Key（留空保持不变）<input id="l-key" type="password" autocomplete="new-password"></label>
+            <label>Python 路径（保持默认）<input id="l-python" type="text" readonly></label>
+          </div>
+          <div class="actions"><button type="submit" class="btn primary">保存 AI 设置</button></div>
+        </form>
+        <form id="pin-form" class="card" onsubmit="savePin(event)">
+          <div class="card-head"><h2>控制台 PIN</h2></div>
+          <p class="muted">用于登录本控制台；4-64 个字符，建议至少 6 位。</p>
+          <div class="field-grid"><label>新 PIN<input id="pin-new" type="password" autocomplete="new-password"></label></div>
+          <div class="actions"><button type="submit" class="btn primary">更新 PIN</button></div>
+        </form>
+      </section>
+
+      <section id="tab-logs" class="tab-pane hidden">
+        <div class="card">
+          <div class="card-head"><h2>日志</h2></div>
+          <div class="log-controls">
+            <select id="log-name">
+              <option value="scheduler">调度器</option>
+              <option value="cron">任务输出</option>
+              <option value="market-digest">日报</option>
+              <option value="archive-news">新闻归档</option>
+              <option value="market-signal">大盘信号</option>
+              <option value="weekly-report">周报</option>
+              <option value="netprobe">网络探针</option>
+              <option value="watch-alert">自选提醒</option>
+              <option value="console">控制台服务</option>
+              <option value="scheduler-err">调度器异常</option>
+            </select>
+            <input id="log-lines" type="number" min="10" max="2000" value="200">
+            <button class="btn" onclick="loadLog()">刷新</button>
+          </div>
+          <pre id="log-output" class="log-output"></pre>
+        </div>
+      </section>
+    </main>
+    <div id="toast" class="toast hidden"></div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

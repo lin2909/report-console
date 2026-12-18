@@ -1,0 +1,28 @@
+{
+  "_说明": "自选与阈值提醒配置。symbol 可写 6 位代码（自动判断沪深）或带前缀的腾讯代码（sh000300、sz399006、whUSDCNY、hf_GC）。alert_pct 为日涨跌幅绝对阈值；rates 的 alert_bp 为日变动 bp 阈值。不想要提醒就把阈值设得很大或删掉该项。",
+  "stocks": [
+    {"symbol": "sh000001", "name": "上证指数", "alert_pct": 2.0},
+    {"symbol": "sz399001", "name": "深证成指", "alert_pct": 2.5},
+    {"symbol": "sz399006", "name": "创业板指", "alert_pct": 3.0},
+    {"symbol": "sh000300", "name": "沪深300", "alert_pct": 2.0},
+    {"symbol": "600519", "name": "贵州茅台", "alert_pct": 5.0},
+    {"symbol": "300750", "name": "宁德时代", "alert_pct": 6.0},
+    {"symbol": "002594", "name": "比亚迪", "alert_pct": 6.0},
+    {"symbol": "510300", "name": "沪深300ETF", "alert_pct": 3.0},
+    {"symbol": "518880", "name": "黄金ETF", "alert_pct": 3.0}
+  ],
+  "fx": [
+    {"symbol": "whUSDCNY", "name": "美元/人民币", "alert_pct": 0.5},
+    {"symbol": "whEURUSD", "name": "欧元/美元", "alert_pct": 0.5},
+    {"symbol": "whUSDJPY", "name": "美元/日元", "alert_pct": 1.0}
+  ],
+  "commodities": [
+    {"symbol": "hf_GC", "name": "COMEX黄金", "unit": "美元/盎司", "alert_pct": 3.0},
+    {"symbol": "hf_CL", "name": "WTI原油", "unit": "美元/桶", "alert_pct": 3.0},
+    {"symbol": "hf_SI", "name": "COMEX白银", "unit": "美元/盎司", "alert_pct": 3.0}
+  ],
+  "rates": [
+    {"key": "cn10y", "name": "中国10年期国债", "alert_bp": 8.0},
+    {"key": "us10y", "name": "美国10年期国债", "alert_bp": 15.0}
+  ]
+}

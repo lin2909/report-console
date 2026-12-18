@@ -1,0 +1,322 @@
+﻿{
+    "sources":  [
+                    {
+                        "name":  "央视新闻",
+                        "section":  "时政/民生",
+                        "type":  "html",
+                        "url":  "https://news.cctv.com/",
+                        "hrefPattern":  "news\\.cctv\\.com/2026",
+                        "exclude":  "。",
+                        "limit":  5
+                    },
+                    {
+                        "name":  "中新网·滚动",
+                        "section":  "时政/民生",
+                        "type":  "rss",
+                        "url":  "http://www.chinanews.com.cn/rss/scroll-news.xml",
+                        "limit":  6
+                    },
+                    {
+                        "name":  "观察者网",
+                        "section":  "时政/民生",
+                        "type":  "html",
+                        "url":  "https://www.guancha.cn/",
+                        "hrefPattern":  "/[A-Za-z]+/2026_\\d{2}_\\d{2}_\\d+\\.shtml",
+                        "limit":  5
+                    },
+                    {
+                        "name":  "中国军网",
+                        "section":  "军事",
+                        "type":  "html",
+                        "url":  "http://www.81.cn/",
+                        "hrefPattern":  "/yw_\\d+/\\d+\\.html",
+                        "limit":  5
+                    },
+                    {
+                        "name":  "观察者网·军事",
+                        "section":  "军事",
+                        "type":  "html",
+                        "url":  "https://www.guancha.cn/military-affairs/",
+                        "hrefPattern":  "/[A-Za-z]+/2026_\\d{2}_\\d{2}_\\d+\\.shtml",
+                        "limit":  4
+                    },
+                    {
+                        "name":  "中新网·国际",
+                        "section":  "国际",
+                        "type":  "rss",
+                        "url":  "http://www.chinanews.com.cn/rss/world.xml",
+                        "limit":  5
+                    },
+                    {
+                        "name":  "IT之家",
+                        "section":  "科技",
+                        "type":  "html",
+                        "url":  "https://www.ithome.com/",
+                        "hrefPattern":  "ithome\\.com/\\d+/\\d{3}/\\d{3}\\.htm",
+                        "exclude":  "下载|描述文件|最会买|魔方|客户端",
+                        "limit":  6
+                    },
+                    {
+                        "name":  "工信部",
+                        "section":  "科技",
+                        "type":  "html",
+                        "url":  "https://www.miit.gov.cn/",
+                        "hrefPattern":  "art/2026/art_",
+                        "limit":  4
+                    },
+                    {
+                        "name":  "东方财富·快讯",
+                        "section":  "财经",
+                        "type":  "eastmoney",
+                        "url":  "https://newsapi.eastmoney.com/kuaixun/v1/getlist_102_ajaxResult_50_1_.html",
+                        "limit":  15
+                    },
+                    {
+                        "name":  "新浪财经·7x24",
+                        "section":  "财经",
+                        "type":  "sina",
+                        "url":  "https://zhibo.sina.com.cn/api/zhibo/feed?page=1\u0026page_size=25\u0026zhibo_id=152\u0026tag_id=0\u0026dire=f\u0026dpc=1",
+                        "limit":  10
+                    },
+                    {
+                        "name":  "中国人民银行",
+                        "section":  "财经",
+                        "type":  "html",
+                        "url":  "http://www.pbc.gov.cn/",
+                        "hrefPattern":  "2026\\d{15}/index",
+                        "limit":  4
+                    },
+                    {
+                        "name":  "中国证监会",
+                        "section":  "财经",
+                        "type":  "html",
+                        "url":  "http://www.csrc.gov.cn/",
+                        "hrefPattern":  "/csrc/c\\d+/c\\d+/content\\.shtml",
+                        "limit":  4
+                    },
+                    {
+                        "name":  "农业农村部",
+                        "section":  "农业",
+                        "type":  "html",
+                        "url":  "https://www.moa.gov.cn/",
+                        "hrefPattern":  "t2026\\d{4}_\\d+\\.htm",
+                        "limit":  4
+                    },
+                    {
+                        "name":  "国家医保局",
+                        "section":  "医疗",
+                        "type":  "html",
+                        "url":  "http://www.nhsa.gov.cn/",
+                        "hrefPattern":  "/art/2026",
+                        "limit":  4
+                    },
+                    {
+                        "name":  "金投网·黄金",
+                        "section":  "商品",
+                        "type":  "html",
+                        "url":  "https://www.cngold.org/",
+                        "hrefPattern":  "cngold\\.org/c/2026-\\d{2}-\\d{2}/c\\d+\\.html",
+                        "limit":  4
+                    },
+                    {
+                        "name":  "OilPrice",
+                        "section":  "商品",
+                        "type":  "rss",
+                        "url":  "https://oilprice.com/rss/main",
+                        "limit":  4,
+                        "lang":  "en"
+                    }
+                ],
+    "excludeKeyword":  "天气|降温|寒潮|暴雪|暴雨|台风|预警|马拉松|球赛|足球|篮球|明星|艺人|综艺|电视剧|非遗|博物馆|展览|旅游|景区|车祸|溺水|火灾|救援|暖心|感人|萌宠|食谱|养生|减肥|招聘|考试|开学|高考|凶杀|枪击|坠亡|走失",
+    "impactRules":  [
+                        {
+                            "stocks":  "招商银行(600036)、保利发展(600048)、中信证券(600030)",
+                            "pattern":  "降准|降息|下调LPR|MLF净投放|逆回购净投放",
+                            "note":  "流动性宽松",
+                            "dir":  "利好",
+                            "sectors":  "银行、地产、券商"
+                        },
+                        {
+                            "stocks":  "中际旭创(300308)、山东黄金(600547)",
+                            "pattern":  "加息|缩表|美联储鹰派|美债收益率大幅",
+                            "note":  "折现率上行",
+                            "dir":  "利空",
+                            "sectors":  "成长股、黄金"
+                        },
+                        {
+                            "stocks":  "山东黄金(600547)、中金黄金(600489)、紫金矿业(601899)",
+                            "pattern":  "金价(大涨|上涨|突破|创新高)|央行购金|避险升温",
+                            "note":  "金价上行",
+                            "dir":  "利好",
+                            "sectors":  "黄金"
+                        },
+                        {
+                            "stocks":  "山东黄金(600547)、中金黄金(600489)",
+                            "pattern":  "金价(下跌|回落)|黄金(暴跌|承压)",
+                            "note":  "金价回落",
+                            "dir":  "利空",
+                            "sectors":  "黄金"
+                        },
+                        {
+                            "stocks":  "中国石油(601857)、中国海油(600938)",
+                            "pattern":  "OPEC(减产|延长减产)|油价(大涨|上涨)",
+                            "note":  "油价上行",
+                            "dir":  "利好",
+                            "sectors":  "石油开采"
+                        },
+                        {
+                            "stocks":  "中国石油(601857)、中国海油(600938)",
+                            "pattern":  "油价(下跌|暴跌)",
+                            "note":  "油价回落",
+                            "dir":  "利空",
+                            "sectors":  "石油开采"
+                        },
+                        {
+                            "stocks":  "中芯国际(688981)、立讯精密(002475)",
+                            "pattern":  "加征关税|出口管制|实体清单|制裁",
+                            "note":  "供应链风险",
+                            "dir":  "利空",
+                            "sectors":  "出口链、半导体"
+                        },
+                        {
+                            "stocks":  "北方华创(002371)、中微公司(688012)",
+                            "pattern":  "国产替代|自主可控|光刻机突破|芯片量产",
+                            "note":  "国产化订单",
+                            "dir":  "利好",
+                            "sectors":  "半导体设备"
+                        },
+                        {
+                            "stocks":  "中航沈飞(600760)、航发动力(600893)",
+                            "pattern":  "军演|导弹试射|国防预算|武器出口",
+                            "note":  "订单与预算",
+                            "dir":  "利好",
+                            "sectors":  "军工"
+                        },
+                        {
+                            "stocks":  "航天彩虹(002389)、万丰奥威(002085)",
+                            "pattern":  "无人机|低空经济|eVTOL",
+                            "note":  "场景落地",
+                            "dir":  "利好",
+                            "sectors":  "低空经济"
+                        },
+                        {
+                            "stocks":  "中国卫星(600118)、航天电子(600879)",
+                            "pattern":  "卫星发射|星座组网|火箭首飞",
+                            "note":  "发射节奏",
+                            "dir":  "利好",
+                            "sectors":  "卫星"
+                        },
+                        {
+                            "stocks":  "中国核电(601985)、中国广核(003816)",
+                            "pattern":  "核电(核准|开工)|核聚变",
+                            "note":  "审批与装机",
+                            "dir":  "利好",
+                            "sectors":  "核电"
+                        },
+                        {
+                            "stocks":  "隆基绿能(601012)、通威股份(600438)",
+                            "pattern":  "光伏(产能过剩|价格战)|组件价格(下跌|新低)",
+                            "note":  "供给过剩",
+                            "dir":  "利空",
+                            "sectors":  "光伏"
+                        },
+                        {
+                            "stocks":  "宁德时代(300750)、阳光电源(300274)",
+                            "pattern":  "储能(招标|装机)|电池(装机|订单)",
+                            "note":  "装机与订单",
+                            "dir":  "利好",
+                            "sectors":  "储能、锂电"
+                        },
+                        {
+                            "stocks":  "恒瑞医药(600276)、迈瑞医疗(300760)",
+                            "pattern":  "集采(中标|开标)|医保谈判|药品降价",
+                            "note":  "降价压力",
+                            "dir":  "利空",
+                            "sectors":  "医药"
+                        },
+                        {
+                            "stocks":  "恒瑞医药(600276)、百济神州(688235)",
+                            "pattern":  "创新药(获批|上市)|临床(成功|达到终点)",
+                            "note":  "审批与出海",
+                            "dir":  "利好",
+                            "sectors":  "创新药"
+                        },
+                        {
+                            "stocks":  "智飞生物(300122)、沃森生物(300142)",
+                            "pattern":  "疫苗(获批|接种)|流感(暴发|高发)",
+                            "note":  "接种需求",
+                            "dir":  "利好",
+                            "sectors":  "疫苗"
+                        },
+                        {
+                            "stocks":  "隆平高科(000998)、登海种业(002041)",
+                            "pattern":  "种业|转基因(获批|推广)|粮食安全",
+                            "note":  "政策与粮价",
+                            "dir":  "利好",
+                            "sectors":  "种业"
+                        },
+                        {
+                            "stocks":  "牧原股份(002714)、温氏股份(300498)",
+                            "pattern":  "生猪(价格|产能)|猪价",
+                            "note":  "猪周期位置",
+                            "dir":  "中性",
+                            "sectors":  "养殖"
+                        },
+                        {
+                            "stocks":  "中国神华(601088)、陕西煤业(601225)",
+                            "pattern":  "煤炭(价格|长协)|电煤",
+                            "note":  "价格与长协",
+                            "dir":  "利好",
+                            "sectors":  "煤炭"
+                        },
+                        {
+                            "stocks":  "保利发展(600048)、海螺水泥(600585)",
+                            "pattern":  "楼市(放松|回暖)|限购(取消|放松)|房贷利率下调",
+                            "note":  "政策放松",
+                            "dir":  "利好",
+                            "sectors":  "地产链"
+                        },
+                        {
+                            "stocks":  "中国建筑(601668)、中国中铁(601390)",
+                            "pattern":  "专项债|基建投资|重大项目开工",
+                            "note":  "财政发力",
+                            "dir":  "利好",
+                            "sectors":  "基建"
+                        },
+                        {
+                            "stocks":  "（对应标的）",
+                            "pattern":  "回购|增持|业绩预增|扭亏为盈",
+                            "note":  "改善每股价值",
+                            "dir":  "利好",
+                            "sectors":  "个股"
+                        },
+                        {
+                            "stocks":  "（对应标的）",
+                            "pattern":  "减持|解禁|立案调查|退市风险",
+                            "note":  "供给或合规风险",
+                            "dir":  "利空",
+                            "sectors":  "个股"
+                        },
+                        {
+                            "stocks":  "美的集团(000333)、海尔智家(600690)",
+                            "pattern":  "人民币(贬值|破7)",
+                            "note":  "汇兑收益",
+                            "dir":  "利好",
+                            "sectors":  "出口链"
+                        },
+                        {
+                            "stocks":  "中国中免(601888)、宋城演艺(300144)",
+                            "pattern":  "旅游(免签|人次)|假期(出行|客流)",
+                            "note":  "客流与客单价",
+                            "dir":  "利好",
+                            "sectors":  "旅游"
+                        },
+                        {
+                            "stocks":  "万达电影(002739)、光线传媒(300251)",
+                            "pattern":  "电影(票房)|暑期档|春节档",
+                            "note":  "档期票房",
+                            "dir":  "利好",
+                            "sectors":  "影视"
+                        }
+                    ]
+}

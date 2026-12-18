@@ -1,0 +1,10 @@
+{
+  "smtp": "smtp.qq.com",
+  "port": 587,
+  "user": "your-account@example.com",
+  "code": "your-smtp-authorization-code",
+  "to": ["you@example.com"],
+  "cc": [],
+  "bcc": [],
+  "from_name": "全领域热点"
+}

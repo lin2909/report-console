@@ -1,0 +1,14 @@
+{
+  "digest": {
+    "per_section": 10,
+    "window_hours": 12,
+    "min_confidence": 0.4,
+    "title": "全领域热点与股市影响",
+    "send_mail": true
+  },
+  "weekly": {
+    "days": 7,
+    "min_confidence": 0.6,
+    "send_mail": true
+  }
+}

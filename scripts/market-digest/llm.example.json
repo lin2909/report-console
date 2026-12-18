@@ -1,0 +1,6 @@
+{
+  "baseUrl": "https://api.deepseek.com",
+  "model": "deepseek-chat",
+  "apiKey": "your-api-key",
+  "python": "/root/dsh-report/.venv/bin/python"
+}

@@ -1,0 +1,9 @@
+{
+  "archive": {"enabled": true, "minute": 5},
+  "digest_am": {"enabled": true, "time": "08:00", "brief": true},
+  "digest_noon": {"enabled": true, "time": "12:00", "brief": false},
+  "signal": {"enabled": true, "time": "15:40"},
+  "weekly": {"enabled": true, "weekday": 6, "time": "20:00"},
+  "netprobe": {"enabled": true, "every_minutes": 10},
+  "watch": {"enabled": true, "every_minutes": 30, "start_hour": 8, "end_hour": 24}
+}

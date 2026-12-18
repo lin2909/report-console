@@ -1,0 +1,17 @@
+{
+  "sources": [
+    { "name": "BBC World", "section": "国际", "type": "rss", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "limit": 6 },
+    { "name": "The Guardian", "section": "国际", "type": "rss", "url": "https://www.theguardian.com/world/rss", "limit": 6 },
+    { "name": "Al Jazeera", "section": "国际", "type": "rss", "url": "https://www.aljazeera.com/xml/rss/all.xml", "limit": 5 },
+    { "name": "DW World", "section": "国际", "type": "rss", "url": "https://rss.dw.com/rdf/rss-en-world", "limit": 5 },
+    { "name": "France 24", "section": "国际", "type": "rss", "url": "https://www.france24.com/en/rss", "limit": 5 },
+    { "name": "NYT World", "section": "国际", "type": "rss", "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", "limit": 5 },
+    { "name": "WSJ World", "section": "国际", "type": "rss", "url": "https://feeds.a.dj.com/rss/RSSWorldNews.xml", "limit": 4 },
+    { "name": "BBC Business", "section": "财经", "type": "rss", "url": "https://feeds.bbci.co.uk/news/business/rss.xml", "limit": 5 },
+    { "name": "CNBC", "section": "财经", "type": "rss", "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html", "limit": 5 },
+    { "name": "TechCrunch", "section": "科技", "type": "rss", "url": "https://techcrunch.com/feed/", "limit": 5 }
+  ],
+  "includeKeyword": "",
+  "excludeKeyword": "",
+  "impactRules": []
+}

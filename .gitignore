@@ -1,0 +1,22 @@
+# 运行配置（真实值不要进 Git）
+config/console.json
+config/brief.json
+scripts/news-digest/mail.json
+scripts/market-digest/llm.json
+# 运行数据
+data/
+logs/
+releases/
+dist/
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# 本地测试与部署临时目录
+.test-root/
+.test-deploy/
+# 编辑器/系统
+.DS_Store
+Thumbs.db

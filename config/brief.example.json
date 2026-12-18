@@ -1,0 +1,21 @@
+{
+  "_说明": "每日简报配置示例。复制为 config/brief.json 后按需修改；location 为天气位置，modules 控制各板块是否显示，calendar_url 可填日历的 ICS 订阅地址。",
+  "location": {
+    "city": "示例城市",
+    "latitude": 39.9042,
+    "longitude": 116.4074
+  },
+  "modules": {
+    "weather": true,
+    "calendar": true,
+    "watchlist": true,
+    "fx": true,
+    "commodities": true,
+    "rates": true,
+    "netprobe": true
+  },
+  "reminders_file": "config/reminders.json",
+  "calendar_ics": "config/calendar.ics",
+  "calendar_url": "",
+  "include_netprobe": true
+}

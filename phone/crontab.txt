@@ -1,0 +1,3 @@
+SHELL=/data/data/com.termux/files/usr/bin/bash
+PATH=/data/data/com.termux/files/usr/bin:/system/bin
+*/5 * * * * /data/data/com.termux/files/home/dsh-tick.sh >> /data/data/com.termux/files/home/dsh-scheduler-cron.log 2>&1
