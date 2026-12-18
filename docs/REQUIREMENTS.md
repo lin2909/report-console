@@ -48,11 +48,11 @@
 
 | 编号 | 约定 | 状态 | 备注 |
 |---|---|---|---|
-| ENG-001 | 独立仓库，位于 D 盘，Git + GitHub 公开仓库 | 开发中 | 仓库名 report-console；GitHub 推送需要认证 |
+| ENG-001 | 独立仓库，位于 D 盘，Git + GitHub 公开仓库 | 已完成 | https://github.com/lin2909/report-console（PUBLIC） |
 | ENG-002 | 版本语义化、`main` + 功能分支 + tag + Releases | 已完成 | 当前版本 0.1.0 |
 | ENG-003 | 文档：REQUIREMENTS / DEVLOG / ARCHITECTURE / CHANGELOG | 已完成 | 中文 |
 | ENG-004 | 真实配置和密钥不进 Git | 已完成 | `.gitignore` 已排除 |
-| ENG-005 | 手机保留上一版部署包，可回滚 | 待办 | 发布时执行 |
+| ENG-005 | 手机保留上一版部署包，可回滚 | 已完成 | 手机 `~/release-v0.1.0-phone.tar.gz`；后续版本沿用 |
 | ENG-006 | 第一版从 v0.1.0 开始 | 已完成 | 见 VERSION / tag |
 
 ## 需求变更流水

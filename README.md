@@ -2,6 +2,8 @@
 
 一个跑在手机（Termux + proot Ubuntu）上的个人「日报控制台」：用手机浏览器管理行情日报、周报、每日简报、网络探针、自选阈值提醒和收件人，不需要打开电脑。
 
+仓库：<https://github.com/lin2909/report-console>
+
 > 版本：v0.1.0（首个 MVP）  
 > 路线图：见 [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)  
 > 架构：见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)  

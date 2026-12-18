@@ -28,17 +28,14 @@
 - `VERSION` 文件由 Windows PowerShell 写入带 BOM，导致服务启动打印异常：读取版本时使用 `utf-8-sig`。
 - 为保证公开仓库不泄露私人信息，将实际 `brief.json`、`console.json`、`mail.json`、`llm.json` 排除在 Git 之外；仓库只保留示例。
 
-### 待办
-- 部署后更新本节（见下方 23:57 记录）。
-
-### 2026-12-18 23:57 部署记录
+### 部署与发布记录（2026-12-18 23:57 / 2026-12-19 00:07）
 - 把 `console/`、更新后的脚本、`config/schedule.json`、`config/report.json` 部署到手机 `/root/dsh-report`；手机独立 `config/console.json` 设置了随机 PIN（不在仓库中）。
 - 用 `adb forward tcp:8787 tcp:8787` 验证：`/api/ping`、登录、`/api/status`、`/api/brief`、`/api/schedule`、日志、静态首页均正常。
 - 通过控制台 API 给手机 `brief.json` 补上 `modules` 字段，并保存日程；`/api/run` 手动运行网络探针成功（rc=0）；`/api/test-mail` 发送测试邮件成功。
 - tick 中用 Termux:API 的 `termux-battery-status` 生成 `~/battery.json`，控制台总览已能显示 100% / 29.4°C / CHARGING。
 - 修复 `/api/run` 把脚本路径传成 list 的 bug；修复 logout 不读取请求体的 keep-alive 501；修复本地 Windows 兼容。
 - 已同步 `phone/dsh-tick.sh` 看门狗：控制台服务不在时自动在 Ubuntu proot 内启动 `console/server.py`。
-- GitHub 公开仓库推送仍未完成：本机没有 GitHub 登录凭据，需要用户提供用户名/登录授权后创建远端并 push。
+- 通过 GitHub CLI 设备授权登录 `lin2909` 后，创建公开仓库 <https://github.com/lin2909/report-console>，推送 `main` 与 `v0.1.0` 标签，并创建 GitHub Release v0.1.0。
 - v0.2 计划：自选/日历/数据源可视化表格编辑器、模板与实时预览、AI 自然语言配置、AI 主编、多渠道通知。
 
 （后续每次开发在此追加日期小节。）
